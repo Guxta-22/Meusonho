@@ -1,0 +1,301 @@
+/* =========================================================
+   autobiografia.ts — identidade visual "editor de código"
+   ========================================================= */
+
+:root{
+  --bg:            #0F1329;
+  --bg-panel:      #171C3E;
+  --bg-tab:        #12163000;
+  --bg-tab-active: #171C3E;
+  --line:          rgba(255,255,255,0.08);
+  --text:          #EDEAE0;
+  --text-dim:      #8890B8;
+  --comment:       #6F7AA8;
+  --accent:        #FFB74D;   /* âmbar, tipo brilho de CRT antigo */
+  --accent-soft:   rgba(255,183,77,0.15);
+  --accent2:       #5FD3D0;   /* ciano fósforo, links/segundo destaque */
+  --danger:        #FF6B6B;
+
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+}
+
+*{ box-sizing:border-box; }
+
+html,body{
+  margin:0; padding:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  min-height:100vh;
+}
+
+body{
+  display:flex;
+  flex-direction:column;
+}
+
+::selection{ background:var(--accent-soft); color:var(--accent); }
+
+a{ color:var(--accent2); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+
+/* focus visível para acessibilidade */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Barra de abas (navegação) ---------- */
+.tabbar{
+  display:flex;
+  align-items:flex-end;
+  gap:2px;
+  background:#0B0E20;
+  padding:14px 16px 0 16px;
+  overflow-x:auto;
+  border-bottom:1px solid var(--line);
+}
+
+.tabbar .brand{
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--text-dim);
+  padding:8px 14px 12px 4px;
+  white-space:nowrap;
+  letter-spacing:0.02em;
+}
+
+.tab{
+  font-family:var(--font-mono);
+  font-size:13px;
+  color:var(--text-dim);
+  background:var(--bg-tab);
+  padding:9px 16px;
+  border:1px solid transparent;
+  border-bottom:none;
+  border-radius:6px 6px 0 0;
+  white-space:nowrap;
+  position:relative;
+  transition:color .15s ease;
+}
+
+.tab .dot{
+  display:inline-block;
+  width:6px; height:6px;
+  border-radius:50%;
+  background:var(--text-dim);
+  margin-right:8px;
+  vertical-align:middle;
+}
+
+.tab:hover{ color:var(--text); text-decoration:none; }
+
+.tab.active{
+  color:var(--accent);
+  background:var(--bg-tab-active);
+  border-color:var(--line);
+}
+.tab.active .dot{ background:var(--accent); box-shadow:0 0 8px var(--accent); }
+.tab.active::after{
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:-1px;
+  height:2px;
+  background:var(--accent);
+}
+
+/* ---------- Área principal (arquivo aberto) ---------- */
+main{
+  flex:1;
+  background:var(--bg-panel);
+  max-width:880px;
+  width:100%;
+  margin:0 auto;
+  padding:48px 32px 64px 0;
+  display:grid;
+  grid-template-columns:56px 1fr;
+}
+
+.gutter-spacer{ } /* coluna vazia acima do conteúdo, mantém alinhamento */
+
+.file-body{
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:56px 1fr;
+  row-gap:0;
+}
+
+.code-line{
+  display:contents;
+}
+
+.line-no{
+  grid-column:1;
+  font-family:var(--font-mono);
+  font-size:13px;
+  color:#3E4470;
+  text-align:right;
+  padding-right:18px;
+  user-select:none;
+  line-height:inherit;
+}
+
+.line-content{
+  grid-column:2;
+  padding-bottom:6px;
+}
+
+.comment{
+  font-family:var(--font-mono);
+  color:var(--comment);
+  font-size:14px;
+  margin:28px 0 10px 0;
+}
+.code-line:first-child .comment{ margin-top:0; }
+
+.headline{
+  font-family:var(--font-mono);
+  font-weight:600;
+  font-size:clamp(28px, 4vw, 42px);
+  color:var(--text);
+  margin:2px 0 22px 0;
+  line-height:1.15;
+}
+.headline .accent{ color:var(--accent); }
+.headline .cursor{
+  display:inline-block;
+  width:.5ch;
+  background:var(--accent);
+  margin-left:4px;
+  animation:blink 1.1s steps(1) infinite;
+}
+@keyframes blink{ 50%{ opacity:0; } }
+
+.string{
+  font-family:var(--font-body);
+  font-size:16.5px;
+  line-height:1.75;
+  color:var(--text);
+  background:rgba(255,255,255,0.02);
+  border-left:2px solid var(--line);
+  padding:14px 20px;
+  border-radius:0 6px 6px 0;
+}
+.string .quote{ color:var(--accent2); }
+
+.page-eyebrow{
+  font-family:var(--font-mono);
+  font-size:12px;
+  letter-spacing:0.08em;
+  color:var(--text-dim);
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+
+/* ---------- Barra de status (rodapé) ---------- */
+.statusbar{
+  background:var(--accent);
+  color:#1A1300;
+  font-family:var(--font-mono);
+  font-size:12px;
+  display:flex;
+  justify-content:space-between;
+  padding:6px 16px;
+  letter-spacing:0.01em;
+}
+.statusbar span{ opacity:0.85; }
+
+/* ---------- Formulário de contato ---------- */
+.form-wrap{
+  grid-column:2;
+  max-width:520px;
+}
+
+.field{
+  margin-bottom:20px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.field label{
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  color:var(--text-dim);
+}
+
+.field label::before{
+  content:"const ";
+  color:var(--comment);
+}
+.field label::after{
+  content:" =";
+  color:var(--comment);
+}
+
+.field input,
+.field textarea{
+  background:#0D1026;
+  border:1px solid var(--line);
+  border-radius:6px;
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:15px;
+  padding:11px 13px;
+  resize:vertical;
+}
+.field input:focus, .field textarea:focus{
+  border-color:var(--accent);
+}
+
+.btn-send{
+  font-family:var(--font-mono);
+  font-size:14px;
+  font-weight:600;
+  color:#1A1300;
+  background:var(--accent);
+  border:none;
+  border-radius:6px;
+  padding:12px 26px;
+  cursor:pointer;
+  transition:transform .1s ease, box-shadow .15s ease;
+}
+.btn-send:hover{
+  box-shadow:0 0 0 3px var(--accent-soft);
+}
+.btn-send:active{ transform:translateY(1px); }
+
+.terminal-output{
+  margin-top:22px;
+  font-family:var(--font-mono);
+  font-size:14px;
+  color:var(--accent2);
+  border:1px dashed var(--line);
+  border-radius:6px;
+  padding:14px 16px;
+  display:none;
+  white-space:pre-wrap;
+}
+.terminal-output.show{ display:block; }
+.terminal-output .cursor{
+  display:inline-block;
+  width:.6ch;
+  background:var(--accent2);
+  animation:blink 1.1s steps(1) infinite;
+  margin-left:2px;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 640px){
+  main{
+    padding:32px 18px 48px 0;
+    grid-template-columns:34px 1fr;
+  }
+  .file-body{ grid-template-columns:34px 1fr; }
+  .line-no{ font-size:11px; padding-right:8px; }
+  .headline{ font-size:26px; }
+  .string{ font-size:15px; padding:12px 14px; }
+  .form-wrap{ grid-column:2; }
+  .tabbar .brand{ display:none; }
+}
